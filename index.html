@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5eee5">
+  <title>在异性眼里，你有多难追？｜恋爱原型测试</title>
+  <style>
+    :root {
+      --paper: #fbf8f2;
+      --cream: #f4ede3;
+      --ink: #4c3b35;
+      --muted: #917d72;
+      --rose: #c77d83;
+      --rose-dark: #a85f69;
+      --line: #eadfd4;
+      --shadow: 0 22px 70px rgba(95, 68, 53, .10);
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--cream);
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      min-height: 100vh;
+      min-height: 100svh;
+      background:
+        radial-gradient(ellipse at 12% 8%, rgba(255,255,255,.78), transparent 31rem),
+        radial-gradient(ellipse at 92% 78%, rgba(222,182,171,.18), transparent 26rem),
+        var(--cream);
+    }
+    button { font: inherit; }
+    .page {
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: max(22px, env(safe-area-inset-top)) 18px max(24px, env(safe-area-inset-bottom));
+    }
+    .app {
+      width: min(100%, 560px);
+      min-height: min(780px, calc(100svh - 44px));
+      position: relative;
+      overflow: hidden;
+      padding: clamp(26px, 7vw, 48px);
+      border: 1px solid rgba(255,255,255,.9);
+      border-radius: 28px;
+      background: rgba(255, 253, 249, .91);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      isolation: isolate;
+    }
+    .app::before, .app::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      pointer-events: none;
+      border: 1px solid rgba(199,125,131,.14);
+      border-radius: 50%;
+    }
+    .app::before { width: 240px; height: 240px; top: -150px; right: -92px; }
+    .app::after { width: 160px; height: 160px; bottom: -106px; left: -95px; }
+    .masthead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+    .brand { display: flex; align-items: center; gap: 9px; }
+    .brand-mark { color: var(--rose); font-size: 17px; letter-spacing: 0; }
+    .edition { font-family: Georgia, serif; font-style: italic; letter-spacing: .04em; }
+    .screen { display: none; flex: 1; animation: appear .35s ease both; }
+    .screen.active { display: flex; flex-direction: column; }
+    @keyframes appear { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
+    .home-content { margin: auto 0; padding: 48px 0 36px; }
+    .eyebrow {
+      margin: 0 0 17px;
+      color: var(--rose-dark);
+      font-size: 12px;
+      letter-spacing: .17em;
+      font-weight: 650;
+    }
+    h1 {
+      margin: 0;
+      font-family: "Songti SC", "STSong", "Noto Serif CJK SC", Georgia, serif;
+      font-size: clamp(36px, 9vw, 56px);
+      line-height: 1.25;
+      letter-spacing: -.055em;
+      font-weight: 650;
+    }
+    .subtitle { margin: 16px 0 0; color: #816e63; font-size: 15px; line-height: 1.8; }
+    .cover-image {
+      position: relative;
+      height: clamp(210px, 42vw, 260px);
+      margin: 24px 0 18px;
+      overflow: hidden;
+      border: 1px solid rgba(220, 189, 178, .62);
+      border-radius: 22px;
+      background: #f1dfe2;
+      box-shadow: 0 16px 36px rgba(121, 87, 74, .10);
+    }
+    .cover-image::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .42);
+      pointer-events: none;
+    }
+    .cover-image img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 63%;
+    }
+    .flower {
+      width: 122px;
+      height: 122px;
+      margin: 29px 0 26px auto;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--rose);
+      font-size: 61px;
+      background: radial-gradient(circle, #fff9f4 0 42%, #f6e8e1 43% 100%);
+      box-shadow: inset 0 0 0 1px rgba(199,125,131,.14);
+      transform: rotate(-12deg);
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 29px;
+      padding: 5px 11px;
+      border: 1px solid #ebddd4;
+      border-radius: 999px;
+      color: #876f64;
+      background: #fffaf6;
+      font-size: 11px;
+      letter-spacing: .02em;
+    }
+    .primary, .secondary {
+      width: 100%;
+      min-height: 54px;
+      border: 0;
+      border-radius: 15px;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform .16s ease, background .16s ease, box-shadow .16s ease;
+    }
+    .primary {
+      color: white;
+      background: var(--rose);
+      box-shadow: 0 10px 22px rgba(184,106,115,.20);
+      font-size: 16px;
+      font-weight: 650;
+      letter-spacing: .12em;
+    }
+    .primary:hover { background: var(--rose-dark); box-shadow: 0 12px 25px rgba(184,106,115,.27); }
+    .primary:active, .secondary:active, .option:active { transform: scale(.985); }
+    .disclaimer { margin: 14px 0 0; text-align: center; color: #a18f84; font-size: 11px; }
+
+    .quiz-top { margin: 39px 0 0; }
+    .quiz-meta { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 12px; }
+    .progress-track { height: 4px; margin-top: 14px; overflow: hidden; border-radius: 9px; background: #f0e7df; }
+    .progress-fill { height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, #d99b9b, #bd737a); transition: width .25s ease; }
+    .question-area { margin: auto 0; padding: 42px 0; }
+    .question-kicker { margin: 0 0 13px; color: var(--rose-dark); font-size: 11px; letter-spacing: .16em; }
+    h2 {
+      margin: 0;
+      font-family: "Songti SC", "STSong", "Noto Serif CJK SC", Georgia, serif;
+      font-size: clamp(25px, 6vw, 32px);
+      line-height: 1.55;
+      letter-spacing: -.025em;
+      font-weight: 600;
+    }
+    .options { display: grid; gap: 11px; margin-top: 26px; }
+    .option {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      width: 100%;
+      min-height: 60px;
+      padding: 13px 15px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: rgba(255,255,255,.77);
+      color: #5d4c44;
+      text-align: left;
+      font-size: 14px;
+      line-height: 1.55;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: border-color .16s ease, background .16s ease, transform .16s ease;
+    }
+    .option:hover { border-color: #dbaeb0; background: #fff9f6; }
+    .option.selected { border-color: var(--rose); background: #fff3f0; }
+    .option-letter {
+      width: 27px;
+      height: 27px;
+      flex: 0 0 27px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: #9a8176;
+      background: #f5eee7;
+      font-family: Georgia, serif;
+      font-size: 12px;
+    }
+    .option.selected .option-letter { color: white; background: var(--rose); }
+    .quiz-bottom { min-height: 48px; }
+    .back-button {
+      padding: 10px 0;
+      border: 0;
+      color: #927e73;
+      background: none;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .back-button:disabled { opacity: .35; cursor: default; }
+    .result-screen { padding-top: 25px; }
+    .result-card {
+      position: relative;
+      margin: 24px 0 20px;
+      padding: clamp(23px, 6vw, 34px);
+      border: 1px solid #ead9d0;
+      background:
+        radial-gradient(circle at 100% 0, rgba(226,184,174,.22), transparent 38%),
+        linear-gradient(145deg, #fffdf9, #fff8f3);
+      box-shadow: 0 12px 34px rgba(106,76,62,.08);
+    }
+    .result-card::before {
+      content: "♡";
+      position: absolute;
+      top: 12px;
+      right: 18px;
+      color: rgba(199,125,131,.22);
+      font-size: 38px;
+    }
+    .result-label { margin: 0 0 11px; color: var(--rose-dark); font-size: 11px; letter-spacing: .18em; }
+    .result-name {
+      margin: 0;
+      font-family: "Songti SC", "STSong", "Noto Serif CJK SC", Georgia, serif;
+      font-size: clamp(29px, 7vw, 38px);
+      letter-spacing: -.04em;
+      line-height: 1.3;
+    }
+    .score-row { display: flex; align-items: baseline; gap: 7px; margin: 16px 0 17px; }
+    .score { color: var(--rose-dark); font-family: Georgia, serif; font-size: 48px; line-height: 1; }
+    .score-unit { color: var(--muted); font-size: 13px; }
+    .summary { margin: 0; color: #765f54; font-size: 14px; line-height: 1.8; }
+    .result-tags { margin: 19px 0 0; }
+    .result-detail { margin-top: 20px; }
+    .detail-title { margin: 0 0 7px; color: #9a726a; font-size: 11px; letter-spacing: .12em; }
+    .detail-copy { margin: 0; color: #725f55; font-size: 13px; line-height: 1.8; }
+    .result-actions { margin-top: auto; }
+    .secondary {
+      border: 1px solid #e5c9c5;
+      color: var(--rose-dark);
+      background: #fffaf7;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: .08em;
+    }
+    .secondary:hover { background: #fff1ee; }
+    .result-note { margin: 12px 0 0; text-align: center; color: #a18f84; font-size: 10px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    @media (max-width: 420px) {
+      .page { padding: 0; }
+      .app { min-height: 100svh; border: 0; border-radius: 0; padding: max(25px, env(safe-area-inset-top)) 25px max(24px, env(safe-area-inset-bottom)); }
+      .home-content { padding: 36px 0 28px; }
+      .flower { width: 100px; height: 100px; font-size: 51px; margin-top: 23px; }
+      .quiz-top { margin-top: 31px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="app">
+      <header class="masthead">
+        <div class="brand"><span class="brand-mark" aria-hidden="true">✳</span><span>心动观察室</span></div>
+        <span class="edition">恋爱 · 自在发生</span>
+      </header>
+
+      <section class="screen active" id="home-screen" aria-labelledby="main-title">
+        <div class="home-content">
+          <p class="eyebrow">心动观察室 · 恋爱原型小测</p>
+          <h1 id="main-title">在异性眼里，<br>你有多难追？</h1>
+          <p class="subtitle">30个恋爱情境，测出你的恋爱门槛</p>
+          <figure class="cover-image" aria-label="浪漫海边封面">
+            <img src="./cover.jpg" alt="粉蓝色夕阳下的浪漫海边插画">
+          </figure>
+          <div class="flower" aria-hidden="true">❀</div>
+          <div class="tags" aria-label="测试特点">
+            <span class="tag">恋爱测试</span>
+            <span class="tag">结果可截图分享</span>
+            <span class="tag">恋爱原型分析</span>
+          </div>
+        </div>
+        <div>
+          <button class="primary" id="start-button" type="button">开始测试</button>
+          <p class="disclaimer">本测试仅供娱乐参考</p>
+        </div>
+      </section>
+
+      <section class="screen" id="quiz-screen" aria-label="恋爱情境测试">
+        <div class="quiz-top">
+          <div class="quiz-meta"><span>恋爱情境探索</span><span id="progress-label">1/30</span></div>
+          <div class="progress-track" role="progressbar" aria-label="答题进度" aria-valuemin="1" aria-valuemax="30" aria-valuenow="1">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+        <div class="question-area">
+          <p class="question-kicker" id="question-kicker">QUESTION 01</p>
+          <h2 id="question-text"></h2>
+          <div class="options" id="options" role="group" aria-label="选择你的回答"></div>
+        </div>
+        <div class="quiz-bottom">
+          <button class="back-button" id="back-button" type="button">← 返回上一题</button>
+        </div>
+      </section>
+
+      <section class="screen result-screen" id="result-screen" aria-label="测试结果">
+        <div class="result-card" id="result-card">
+          <p class="result-label">你的恋爱原型</p>
+          <h2 class="result-name" id="result-name"></h2>
+          <div class="score-row"><span class="score" id="result-score"></span><span class="score-unit">/ 100 · 恋爱难度</span></div>
+          <p class="summary" id="result-summary"></p>
+          <div class="tags result-tags" id="result-tags"></div>
+          <div class="result-detail">
+            <p class="detail-title">关于你</p>
+            <p class="detail-copy" id="result-description"></p>
+          </div>
+          <div class="result-detail">
+            <p class="detail-title">给你的心动建议</p>
+            <p class="detail-copy" id="result-advice"></p>
+          </div>
+        </div>
+        <div class="result-actions">
+          <button class="secondary" id="restart-button" type="button">重新测试</button>
+          <p class="result-note">心动没有标准答案 · 本测试仅供娱乐参考</p>
+        </div>
+      </section>
+      <p class="sr-only" id="live-region" aria-live="polite"></p>
+    </div>
+  </main>
+
+  <script>
+    // 题目编辑区：每题保留 4 个选项；type 对应下方 archetypes 的 id，difficulty 用于恋爱难度计算。
+    const archetypes = [
+      { id: "romantic", name: "浪漫理想型", summary: "你相信心动值得认真对待，也愿意为真正的喜欢保留一点诗意。", description: "你对关系有自己的想象，重视氛围、共鸣与真诚表达。不是容易被几句甜言蜜语打动，而是想确认彼此看见的是同一个真实的人。", tags: ["心动收藏家", "重视共鸣", "认真派", "浪漫但清醒"], advice: "别只等一个完美信号。喜欢的瞬间也可以轻轻回应，让对方知道：你的浪漫不是门槛，而是一扇愿意打开的窗。" },
+      { id: "independent", name: "清醒独立型", summary: "你有自己的生活节奏，喜欢一个人，也不会把自己弄丢。", description: "你欣赏稳定、尊重和势均力敌的相处。独立不是拒绝亲密，而是希望两个人都能完整地站在关系里，彼此靠近而不互相消耗。", tags: ["边界感在线", "清醒自洽", "慢慢确认", "不恋爱脑"], advice: "偶尔把“我可以”换成“我也想被照顾”。给可靠的人一个参与日常的机会，亲密不等于失去自由。" },
+      { id: "gentle", name: "温柔治愈型", summary: "你的温柔有分寸，能让人安心，也懂得把善意留给自己。", description: "你擅长倾听和捕捉情绪，关系里愿意体谅、愿意沟通。真正的亲近对你来说，是彼此都能卸下防备，而不是总由你一个人撑起温柔。", tags: ["情绪稳定", "温柔有边界", "倾听高手", "治愈系"], advice: "不必总做那个先理解所有人的人。把你的需要也说出来，合适的人会把你的感受放在心上。" },
+      { id: "slow", name: "慢热防备型", summary: "你不是难靠近，只是要先确认这份热情经得起时间。", description: "你习惯观察细节，在安全感建立之前不轻易交出真心。熟悉之后，你比看起来更坦率、更柔软；你需要的不是猛烈追求，而是稳定而耐心的靠近。", tags: ["慢慢升温", "观察型选手", "安全感优先", "外冷内软"], advice: "可以试着给对方一些可读懂的回应。一个小小的主动，既不会让你失去主动权，也能让认真靠近的人不必一直猜。" },
+      { id: "direct", name: "直球热烈型", summary: "你喜欢真诚表达，心动不必绕弯，喜欢也可以大大方方。", description: "你行动力强，愿意创造相处机会，也不怕说出自己的感受。热烈是你的魅力，但你同样值得被认真回应，不必总靠加倍主动来维持关系。", tags: ["表达力满分", "行动派", "热烈坦荡", "不玩猜心"], advice: "继续坦率，也记得观察对方有没有向你走来。让喜欢双向流动，你的热烈才会被好好珍惜。" },
+      { id: "contrast", name: "反差萌动型", summary: "第一眼有点难读，熟悉之后却藏着让人惊喜的可爱和热情。", description: "你既有独处时的冷静，也有亲近之后的鲜活。不是刻意制造反差，而是只在信任的人面前慢慢打开，让真正懂你的人看见柔软那一面。", tags: ["反差感", "熟人限定", "可盐可甜", "越相处越心动"], advice: "别担心自己的不同面会让人困惑。适度分享那些小小的真实，比努力维持某种人设更能吸引对的人。" },
+      { id: "detail", name: "细节控型", summary: "你会从小事里辨认真心，也用细致的方式表达在意。", description: "你记得对方说过的话，也看得见行动里的用心。你想要的并非完美，而是被认真对待；只是偶尔会因为过度解读细节，让本来轻松的相处变成一场考核。", tags: ["细节雷达", "用心派", "重视回应", "认真观察"], advice: "观察很重要，也给彼此一点试错空间。与其默默记分，不如把在意的事温柔讲出来，让对方有机会真正懂你。" },
+      { id: "easygoing", name: "佛系随缘型", summary: "你不急着给关系贴标签，相处舒服比进度快更重要。", description: "你松弛、好相处，享受当下，也不会为恋爱打乱全部生活。看起来随缘的你，其实知道自己喜欢什么，只是不愿为了赶进度而勉强开始。", tags: ["相处松弛", "顺其自然", "不内耗", "舒服最重要"], advice: "随缘不代表完全不表达。遇到喜欢的人，偶尔主动安排一次约会，让缘分知道你也愿意接住它。" },
+      { id: "solo", name: "自在独行型", summary: "一个人的生活已经很丰盛，恋爱是加分项，不是必选题。", description: "你享受自由与独处，对关系有很强的自主感。你不是不需要爱，而是更愿意等待一段能让生活变得更好、而不是更拥挤的关系。", tags: ["独处舒适", "自由优先", "自我完整", "不将就"], advice: "不需要为了显得好追而降低标准。只是在有人让你心动时，允许自己多停留一会儿，看看同行会不会比独行更自在。" }
+    ];
+
+    // 30 道原创情境题。选项的 type 参与原型统计，difficulty 是该回答对应的恋爱门槛倾向。
+    const questions = [
+      { text: "刚认识的人约你周末喝咖啡，你会？", options: [
+        ["先看看聊天有没有共鸣，再决定要不要见面", "romantic", 3], ["问清时间地点，合适就去，不合适也不勉强", "independent", 2], ["愿意赴约，但会选自己熟悉、安心的地方", "slow", 4], ["好呀！顺便问问对方最近发现了什么好店", "direct", 1]
+      ]},
+      { text: "对方发来一句“今天突然想到你”，你第一反应是？", options: [
+        ["会有点心动，想知道是什么让对方想到我", "romantic", 2], ["笑一下，等对方自然聊下去", "easygoing", 2], ["回一句俏皮话，看看对方怎么接", "contrast", 2], ["直接告诉对方：我也刚好在想你", "direct", 1]
+      ]},
+      { text: "约会时，对方一直低头看手机，你会？", options: [
+        ["先观察是不是有急事，之后再温和问问", "gentle", 3], ["坦白说这让我有点出戏", "independent", 3], ["会留意这个小细节，重新评估相处感受", "detail", 4], ["找个轻松话题把注意力拉回来", "direct", 1]
+      ]},
+      { text: "你更容易被哪一种告白打动？", options: [
+        ["认真准备、只属于两个人的小小仪式", "romantic", 3], ["清楚坦诚，也给我考虑的空间", "independent", 2], ["相处很久后，在自然的时刻说真心话", "slow", 4], ["一句直接的“我喜欢你，想和你试试”", "direct", 1]
+      ]},
+      { text: "喜欢的人隔很久才回复消息，你会？", options: [
+        ["先忙自己的事，不让回复速度决定心情", "independent", 2], ["想想对方最近是不是遇到什么事", "gentle", 2], ["记下来观察一阵，不急着下结论", "detail", 4], ["有点想念，就发个轻松的话题过去", "direct", 1]
+      ]},
+      { text: "如果约会对象和你喜欢完全不同的电影，你会？", options: [
+        ["交换彼此喜欢的理由，聊出新发现", "romantic", 2], ["轮流选片，找到都舒服的方式", "gentle", 2], ["先看对方选的，说不定会有惊喜", "easygoing", 1], ["开玩笑说那就各看各的，散场再分享", "contrast", 2]
+      ]},
+      { text: "关系里出现一点小误会，你通常会？", options: [
+        ["找合适的时机聊清楚，不让误会过夜", "direct", 1], ["先整理好自己的情绪再沟通", "independent", 3], ["想知道彼此当时的感受和在意", "gentle", 2], ["回想前后细节，确认问题出在哪里", "detail", 4]
+      ]},
+      { text: "你理想中的恋爱节奏更像？", options: [
+        ["有心动、有仪式感，慢慢写成两个人的故事", "romantic", 3], ["各自忙碌，也能稳定相伴", "independent", 2], ["循序渐进，熟悉后再确认关系", "slow", 4], ["喜欢就多见面，顺其自然地靠近", "easygoing", 1]
+      ]},
+      { text: "对方第一次来你家附近，你会怎么安排？", options: [
+        ["挑一家有氛围的小店，留一个好记忆", "romantic", 3], ["让对方选，也分享我常去的地方", "gentle", 2], ["先约公共场所，熟悉一点再分享私人空间", "slow", 4], ["带对方去我最喜欢的地方边走边聊", "direct", 1]
+      ]},
+      { text: "喜欢的人突然送你一份小礼物，你会？", options: [
+        ["开心地收下，也记住这份心意", "romantic", 2], ["认真道谢，之后找机会回赠", "detail", 2], ["有点害羞，但会真诚表达喜欢", "contrast", 2], ["直接问：是不是有什么特别的理由呀？", "direct", 1]
+      ]},
+      { text: "朋友问你最近有没有心动对象，你会？", options: [
+        ["讲讲让我心动的那个瞬间", "romantic", 2], ["有的话就说，没有也不着急", "independent", 2], ["先保密，等确定一点再分享", "slow", 4], ["大方承认，喜欢又不是什么秘密", "direct", 1]
+      ]},
+      { text: "两个人意见不同时，你最希望对方？", options: [
+        ["先听懂我的理由，而不是急着反驳", "gentle", 2], ["尊重彼此不同，不必事事一致", "independent", 2], ["愿意认真聊清楚各自的在意", "detail", 3], ["坦白表达，别让我猜真实想法", "direct", 1]
+      ]},
+      { text: "周末临时空出半天，你更想怎么过？", options: [
+        ["和喜欢的人去散步，顺便看一场日落", "romantic", 2], ["安排自己的爱好，享受独处时间", "solo", 3], ["随心走走，看到什么好玩就体验什么", "easygoing", 1], ["约上心动的人，边走边聊个痛快", "direct", 1]
+      ]},
+      { text: "对方记得你随口提过的小事，你会？", options: [
+        ["觉得这份用心比贵重礼物还动人", "detail", 2], ["心里暖暖的，也会记住对方的喜好", "gentle", 2], ["表面淡定，心里偷偷加分", "contrast", 2], ["马上告诉对方：你记得这件事好可爱", "direct", 1]
+      ]},
+      { text: "刚开始约会，你能接受每天都聊天吗？", options: [
+        ["有话就聊，不需要把频率当成考核", "easygoing", 1], ["喜欢稳定联系，但也保留各自空间", "independent", 2], ["熟悉之前不太习惯高频聊天", "slow", 4], ["喜欢就会想分享，聊到尽兴也很好", "direct", 1]
+      ]},
+      { text: "你觉得确定关系前，最需要确认什么？", options: [
+        ["彼此是否真的懂得欣赏对方", "romantic", 3], ["价值观和生活方式能否互相尊重", "independent", 3], ["对方是否稳定、让人有安全感", "slow", 4], ["相处时是不是开心、坦然、自然", "easygoing", 1]
+      ]},
+      { text: "如果对方说“我想你了”，你会？", options: [
+        ["问问是哪一个瞬间让对方这么想", "romantic", 2], ["回以真心，但不会立刻改变自己的安排", "independent", 2], ["有点害羞，隔一会儿再认真回应", "contrast", 3], ["告诉对方我也想见面，约个时间吧", "direct", 1]
+      ]},
+      { text: "恋爱中你比较在意哪一种“被爱”的感觉？", options: [
+        ["一起创造只属于彼此的回忆", "romantic", 3], ["被尊重，也能继续做自己", "independent", 2], ["情绪被理解，低落时有人陪伴", "gentle", 2], ["对方说到做到，把承诺落实在细节里", "detail", 3]
+      ]},
+      { text: "约会结束后，对方还没发消息，你会？", options: [
+        ["发一句今天很开心，表达真实感受", "direct", 1], ["回味一下，但照常过自己的晚上", "solo", 2], ["看看相处细节，再决定要不要继续", "detail", 4], ["不急着定义，有缘的话之后还会见面", "easygoing", 1]
+      ]},
+      { text: "别人夸你“看起来不太好追”，你会？", options: [
+        ["笑说只是还没遇到聊得来的人", "romantic", 2], ["觉得挺正常，我本来也有自己的标准", "independent", 3], ["熟悉以后就知道我其实很好相处", "contrast", 2], ["追不追得到，得看有没有真心呀", "direct", 1]
+      ]},
+      { text: "一段关系需要暂时异地，你最看重？", options: [
+        ["保持分享，让彼此仍参与对方生活", "romantic", 2], ["信任和独立，异地也不互相束缚", "independent", 3], ["稳定的联系和明确的见面计划", "slow", 3], ["愿意一起解决问题，不只说好听的话", "detail", 3]
+      ]},
+      { text: "对方情绪低落时，你通常会？", options: [
+        ["安静陪伴，等对方愿意开口", "gentle", 2], ["问清楚需要建议还是只想被听见", "detail", 2], ["讲个笑话，希望对方轻松一点", "contrast", 1], ["直接问：我现在能为你做什么？", "direct", 1]
+      ]},
+      { text: "你会怎么处理自己对一个人的好感？", options: [
+        ["先感受这份心动，看看相处是否同频", "romantic", 3], ["不急着行动，先确认自己真正想要什么", "independent", 3], ["靠近一点点，给信任时间生长", "slow", 4], ["找机会约对方出来，答案在相处里", "direct", 1]
+      ]},
+      { text: "如果对方做了一件让你不舒服的小事，你会？", options: [
+        ["温和说明感受，也听听对方怎么想", "gentle", 2], ["明确说出界限，不委屈自己", "independent", 3], ["先看看是不是偶发，再决定要不要沟通", "detail", 3], ["当下就说出来，别让小事变成心结", "direct", 1]
+      ]},
+      { text: "你对恋爱里的仪式感怎么看？", options: [
+        ["不必昂贵，但被放在心上的感觉很重要", "romantic", 3], ["喜欢有，但不想变成必须完成的任务", "independent", 2], ["记得彼此在意的小日子就很好", "detail", 2], ["有空就制造惊喜，开心最重要", "easygoing", 1]
+      ]},
+      { text: "心动对象临时改了约会计划，你会？", options: [
+        ["理解突发状况，也希望对方提前说明", "gentle", 2], ["看改期是否合理，不合适就安排自己的事", "independent", 3], ["留意对方有没有主动补上新的安排", "detail", 4], ["没关系，换个有趣的计划继续约", "easygoing", 1]
+      ]},
+      { text: "你最向往哪种日常相处画面？", options: [
+        ["偶尔有惊喜，也常常认真分享心事", "romantic", 2], ["各忙各的，回家后自在地聊聊天", "independent", 2], ["互相照顾，也能放心展现脆弱", "gentle", 2], ["一起做些小事，平淡里也有新鲜感", "easygoing", 1]
+      ]},
+      { text: "如果喜欢的人不太会表达，你会？", options: [
+        ["给对方时间，也看行动是否真诚", "slow", 3], ["坦白告诉对方，我更习惯清楚沟通", "direct", 2], ["留意那些不显眼但持续的关心", "detail", 3], ["不勉强彼此，合适的表达方式很重要", "solo", 3]
+      ]},
+      { text: "恋爱和个人生活发生时间冲突时，你会？", options: [
+        ["安排好沟通，让两边都被认真对待", "gentle", 2], ["优先守住已经答应自己的计划", "independent", 3], ["和对方一起商量最舒服的平衡点", "detail", 2], ["看当下哪件事更重要，灵活调整", "easygoing", 1]
+      ]},
+      { text: "关于“追求”，你最认同哪句话？", options: [
+        ["打动我的不是套路，是两颗心真的靠近", "romantic", 3], ["好的喜欢不会越过我的边界", "independent", 3], ["愿意慢慢了解，比一时热烈更难得", "slow", 4], ["不用猜来猜去，真诚表达就很好", "direct", 1]
+      ]}
+    ];
+
+    const screens = {
+      home: document.getElementById("home-screen"),
+      quiz: document.getElementById("quiz-screen"),
+      result: document.getElementById("result-screen")
+    };
+    const answerLetters = ["A", "B", "C", "D"];
+    let currentQuestion = 0;
+    let answers = Array(questions.length).fill(null);
+    let advancing = false;
+
+    function showScreen(name) {
+      Object.keys(screens).forEach(key => screens[key].classList.toggle("active", key === name));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderQuestion() {
+      const question = questions[currentQuestion];
+      const number = currentQuestion + 1;
+      document.getElementById("progress-label").textContent = `${number}/30`;
+      document.getElementById("question-kicker").textContent = `第 ${String(number).padStart(2, "0")} 题`;
+      document.getElementById("question-text").textContent = question.text;
+      document.querySelector(".progress-track").setAttribute("aria-valuenow", String(number));
+      document.getElementById("progress-fill").style.width = `${number / questions.length * 100}%`;
+      document.getElementById("back-button").disabled = currentQuestion === 0;
+      const options = document.getElementById("options");
+      options.replaceChildren();
+      question.options.forEach((option, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = `option${answers[currentQuestion] === index ? " selected" : ""}`;
+        button.setAttribute("aria-pressed", answers[currentQuestion] === index ? "true" : "false");
+        const letter = document.createElement("span");
+        letter.className = "option-letter";
+        letter.textContent = answerLetters[index];
+        const text = document.createElement("span");
+        text.textContent = option[0];
+        button.append(letter, text);
+        button.addEventListener("click", () => chooseAnswer(index));
+        options.append(button);
+      });
+    }
+
+    function chooseAnswer(index) {
+      if (advancing) return;
+      answers[currentQuestion] = index;
+      advancing = true;
+      renderQuestion();
+      document.getElementById("live-region").textContent = `已选择${answerLetters[index]}，正在进入下一题`;
+      window.setTimeout(() => {
+        if (currentQuestion < questions.length - 1) {
+          currentQuestion += 1;
+          renderQuestion();
+        } else {
+          showResult();
+        }
+        advancing = false;
+      }, 230);
+    }
+
+    function showResult() {
+      const totals = Object.fromEntries(archetypes.map(item => [item.id, 0]));
+      let difficulty = 0;
+      answers.forEach((answerIndex, questionIndex) => {
+        const [, type, level] = questions[questionIndex].options[answerIndex];
+        totals[type] += 1;
+        difficulty += level;
+      });
+      const winner = archetypes.reduce((best, item) => totals[item.id] > totals[best.id] ? item : best, archetypes[0]);
+      const score = Math.round(28 + (difficulty / (questions.length * 4)) * 68);
+      document.getElementById("result-name").textContent = winner.name;
+      document.getElementById("result-score").textContent = String(score);
+      document.getElementById("result-summary").textContent = winner.summary;
+      document.getElementById("result-description").textContent = winner.description;
+      document.getElementById("result-advice").textContent = winner.advice;
+      const tags = document.getElementById("result-tags");
+      tags.replaceChildren();
+      winner.tags.forEach(label => {
+        const tag = document.createElement("span");
+        tag.className = "tag";
+        tag.textContent = label;
+        tags.append(tag);
+      });
+      showScreen("result");
+    }
+
+    document.getElementById("start-button").addEventListener("click", () => {
+      currentQuestion = 0;
+      answers = Array(questions.length).fill(null);
+      renderQuestion();
+      showScreen("quiz");
+    });
+    document.getElementById("back-button").addEventListener("click", () => {
+      if (currentQuestion > 0 && !advancing) {
+        currentQuestion -= 1;
+        renderQuestion();
+      }
+    });
+    document.getElementById("restart-button").addEventListener("click", () => {
+      currentQuestion = 0;
+      answers = Array(questions.length).fill(null);
+      renderQuestion();
+      showScreen("home");
+    });
+  </script>
+</body>
+</html>
